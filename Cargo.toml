@@ -1,0 +1,36 @@
+[package]
+name = "formater"
+version = "0.1.0"
+edition = "2024"
+description = "Круговое меню конвертации аудио (mp3 / wav / pcm) по Alt+F"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+softbuffer = { version = "0.4", default-features = false }
+tiny-skia = "0.12"
+toml = "1"
+winit = { version = "0.30", default-features = false, features = ["rwh_06"] }
+
+[dependencies.windows]
+version = "0.101"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
